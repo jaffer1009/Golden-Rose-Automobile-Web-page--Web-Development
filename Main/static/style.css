@@ -1,0 +1,24 @@
+*{
+    padding:0px;
+    margin:0px;
+    
+}
+.signup{
+    margin-left:600px;
+    padding:20px;
+    height:220px;
+    width:300px;
+    text-align:center;
+}
+.signup div{
+    background-color:#FCF6F5;
+    color:black;
+    border-radius: 10px;
+}
+.signup h2{
+    background-color:#990011;
+    color:#FCF6F5;  
+}
+.signform{
+    padding:40px;
+}

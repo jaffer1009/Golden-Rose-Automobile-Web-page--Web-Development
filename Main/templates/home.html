@@ -1,0 +1,74 @@
+{% load static%}
+{% static "image" as baseUrl %}
+<html>
+<head>
+<title>AUTOMOBILE SHOWROOM</title>
+<style>
+    header {display: flex; align-items: center; justify-content: space-between; background-color:GREY}
+    header img { margin-right: 100px;}
+    nav { background-color:GOLD; padding:10px}
+    nav ul {display: flex; list-style: none; padding: 0;} 
+    nav li {margin-right: 10px;}
+    footer {background-color: PINK; padding: 0px 0;}
+    .footer-topics {display: flex; justify-content: flex-start;}
+    .footer-topics  div {margin-right: 20px;}
+    .footer-location {display: flex; justify-content: flex-end; align-items: flex-start;}
+</style>
+</head>
+
+<body>
+<header>
+    <img src="static/image/logo.png" height="100" width="100">
+    <h1 style="margin-right:450px;">GOLDEN ROSE AUTOMOBILES</h1>
+    </div>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="{% url 'home'%}"> Home</a></li>
+        <li><a href="{% url 'cars' %}"> Supercars </a></li>
+        <li><a href="{% url 'sales' %}"> Sale </a></li>
+        <li><a href="{% url 'location' %}"> Contact </a></li>
+        {% if user.is_authenticated %}
+                <li style="margin-left:1000px; color:black;">Hello, {{ user.first_name }}</li>
+                <li><a href="{% url 'logout' %}">Log-Out</a></li>
+            {% else %}
+                <li style="margin-left:1000px;"><a href="{% url 'login' %}">Log-in</a></li>
+                <li><a href="{% url 'signup' %}">Sign-up</a></li>
+            {% endif %}
+    </ul>
+</nav>
+
+<main>
+    <section id="home">
+        <h2 style="color:#663333">Welcome to GOLDEN ROSE</h2>
+        <p>We create what is unbeleivable
+        <p> We offer a wide range of tuning services for various brands over the globe</p>
+        <p>Join us and explore the world of GOLDEN ROSE</p>
+    </section>
+    </main>
+    
+    <section id="about">
+        <h2>About Us</h2>
+        <p>We create modern, individual luxury</p>
+        <p>With innovative technology, highest-quality materials, unwavering attention to detail and tasteful, dynamic aesthetics, we develop products with the signature GOLDEN ROSE factor that underline our customers personalities</p>
+        Based in the heart of North Rhine-Westphalia in Germany, the city of Bottrop has been our home since 1977.From here we cater to our international customers in over 100 countries.</p>
+    </section>
+
+    <section id="courses">
+        <h2>Our Services</h2>
+        <ul>
+            <li><a href="install.html">INSTALLATION</a></li>
+            <li><a href="body.html">BODY WORK</a></li>
+            <li><a href="body.html">PAINT JOBS</a></li>
+            <li><a href="base exp.html">BASE EXPANSION</a></li>
+        </ul>
+    </section>
+    <footer style="text-align:center">
+        <h4>CHENNAI</h4>
+        <P>Sales</P>
+        <p>No-70,Souther Avenue, Ambattur,Chennai, Tamil Nadu, India - 600058</p>
+        <p>Phone: 769-569-4685</p>
+        <p>Email: goldenrose@gmail.com</p>
+
+    </footer>

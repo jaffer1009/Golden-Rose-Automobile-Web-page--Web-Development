@@ -1,0 +1,86 @@
+{% load static%}
+{% static "image" as baseUrl %}
+
+<head>
+    <title>AUTOMOBILE SHOWROOM</title>
+    <style>
+        header {display: flex; align-items: center; justify-content: space-between; background-color:GREY}
+        header img { margin-right: 100px;}
+        nav { background-color:GOLD; padding:10px}
+        nav ul {display: flex; list-style: none; padding: 0;} 
+        nav li {margin-right: 10px;}
+        footer {background-color: PINK; padding: 0px 0;}
+        .footer-topics {display: flex; justify-content: flex-start;}
+        .footer-topics div {margin-right: 20px;}
+        .footer-location {display: flex; justify-content: flex-end; align-items: flex-start;}
+    </style>
+</head>
+    
+<body>
+    <header>
+        <img src="{% static 'image/logo.png' %}" height="100" width="100">
+        <h1  style="margin-right:450px;">GOLDEN ROSE AUTOMOBILES</h1>
+    </header>
+    
+    <nav>
+        <ul>
+        <li><a href="{% url 'home'%}"> Home</a></li>
+        <li><a href="{% url 'cars' %}"> Supercars </a></li>
+        <li><a href="{% url 'sales' %}"> Sale </a></li>
+        <li><a href="{% url 'location' %}"> Contact </a></li>
+        {% if user.is_authenticated %}
+                <li style="margin-left:1000px; color:black;">Hello, {{ user.first_name }}</li>
+                <li><a href="{% url 'logout' %}">Log-Out</a></li>
+            {% else %}
+                <li style="margin-left:1000px;"><a href="{% url 'login' %}">Log-in</a></li>
+                <li><a href="{% url 'signup' %}">Sign-up</a></li>
+            {% endif %}
+    </ul>
+    </nav>
+</body>
+
+<style>
+    .footer-topics{
+        display:inline;
+    }
+    .awards{
+        display:inline;
+    }
+    .footer-location{
+        display:inline;
+    }
+</style>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Any information regarding , do contact us @</p>
+    <p>Email: goldenrose@gmail.com</p>
+    <p>Phone: 769-569-4685</p>
+</section>
+
+<footer>
+    <div class="footer-topics">
+        <h3> Events</h3>
+        <p> MOTOR MAYHEM </p>
+        <p> CAR SHOWS </p>
+        <p> TUNING SERIES</p>
+        <p> INSTALLATION CAMPAIGNS</p>
+        <p> INFOMATORY BUILDING</p>
+        <p> SPECIAL EVENTS</p>
+    </div>
+    <div class="awards">
+        <h3>Awards</h3>
+        <p> BEST AUTOMOBILES INDIA</p>
+        <p> BUDDING AUTOMOBILE BRAND OF THE YEAR</p>
+        <p> ENTREPRENUER BRAND OF THE YEAR</p>
+    </div>
+    <div class="footer-location">
+        <h3 style="color:#663399" style="font-size:16px"> LOCATION </h3>
+        
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3917.422952663519!2d 76.0418272!3d10.931388899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!
+        1s0x3ba7b51d46fae2fd%3A0x49b925ed7e946460!2sBrabus%20Motoring!5e0!3m2!1sen!2si n!4v1690715796565!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+        <p>&copy; 2023 GOLDEN ROSE AUTOMOBILES. All rights reserved.</p>
+        </footer>
+        </body>
+        </html>

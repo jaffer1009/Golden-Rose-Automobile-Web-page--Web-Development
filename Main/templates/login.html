@@ -1,0 +1,119 @@
+{% load static%}
+{% static "image" as baseUrl %}
+<head>
+    <title>AUTOMOBILE SHOWROOM</title>
+    <style>
+        header {display: flex; align-items: center; justify-content: space-between; background-color:GREY}
+        header img { margin-right: 100px;}
+        nav { background-color:GOLD; padding:10px}
+        nav ul {display: flex; list-style: none; padding: 0;} 
+        nav li {margin-right: 10px;}
+        footer {background-color: PINK; padding: 0px 0;}
+        .footer-topics {display: flex; justify-content: flex-start;}
+        .footer-topics div {margin-right: 20px;}
+        .footer-location {display: flex; justify-content: flex-end; align-items: flex-start;}
+        .login{
+            background-color: gold;
+            height : 200px;
+            width : 300px;
+            margin-left:40%;
+            border-radius:10px;
+        }
+        .loghead{
+            background-color: grey;
+            text-align: center;
+        }
+        .login-container {
+            width: 50%;
+            margin: 50px auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .login-container h2 {
+            background-color: grey;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .login-container form {
+            margin-top: 20px;
+        }
+        
+        .login-container input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        .login-container button {
+            background: gold;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+    </style>
+
+    
+</head>
+    
+<body>
+    <header>
+        <img src="{% static 'image/logo.png' %}" height="100" width="100">
+        <h1  style="margin-right:450px;">GOLDEN ROSE AUTOMOBILES</h1>
+    </header>
+    
+    <nav>
+        <ul>
+        <li><a href="{% url 'home'%}"> Home</a></li>
+        <li><a href="{% url 'cars' %}"> Supercars </a></li>
+        <li><a href="{% url 'sales' %}"> Sale </a></li>
+        <li><a href="{% url 'location' %}"> Contact </a></li>
+        {% if user.is_authenticated %}
+                <li style="margin-left:1000px; color:black;">Hello, {{ user.first_name }}</li>
+                <li><a href="{% url 'logout' %}">Log-Out</a></li>
+            {% else %}
+                <li style="margin-left:1000px;"><a href="{% url 'login' %}">Log-in</a></li>
+                <li><a href="{% url 'signup' %}">Sign-up</a></li>
+            {% endif %}
+        
+    </ul>
+    </nav>
+    <div class="login-container">
+        <h2>Log In</h2>
+        <form action="{% url 'login' %}" method="post">
+
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username/E-mail">
+            <input type="password" name="password" placeholder="Enter Password">
+            <button type="submit">Log-in</button>
+        </form>
+        <br>
+        <p>Forgot your password? <a href="#">Reset here</a></p>
+        {% for message in messages %}
+            <h3>{{ message }}</h3>
+        {% endfor %}
+        <br>
+        <p>Don't have an account? <a href="{% url 'signup' %}">Create an account</a></p>
+    </div>
+
+</body>
+<footer style="text-align:center">
+    <h4>CHENNAI</h4>
+    <P>Sales</P>
+    <p>No-70,Souther Avenue, Ambattur,Chennai, Tamil Nadu, India - 600058</p>
+    <p>Phone: 769-569-4685</p>
+    <p>Email: goldenrose@gmail.com</p>
+
+</footer>

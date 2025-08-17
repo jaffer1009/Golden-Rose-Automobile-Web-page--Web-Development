@@ -1,0 +1,85 @@
+{% load static%}
+{% static "image" as baseUrl %}
+<head>
+    <title>AUTOMOBILE SHOWROOM</title>
+    <style>
+        header {display: flex; align-items: center; justify-content: space-between; background-color:GREY}
+        header img { margin-right: 100px;}
+        .search-bar {display: flex; align-items: center;}
+        .search-bar input[type="text"] {margin-right: 10px;} 
+        nav { background-color:GOLD; padding:10px}
+        nav ul {display: flex; list-style: none; padding: 0;} 
+        nav li {margin-right: 10px;}
+        footer {background-color: PINK; padding: 0px 0;}
+        .footer-topics {display: flex; justify-content: flex-start;}
+        .footer-topics  div {margin-right: 20px;}
+        .footer-location {display: flex; justify-content: flex-end; align-items: flex-start;}
+    </style>
+</head>
+    
+<body>
+    <header>
+        <img src="{% static 'image/logo.png' %}" height="100" width="100">
+        <h1 style="margin-right:450px;">GOLDEN ROSE AUTOMOBILES</h1>
+    </header>
+    
+    <nav>
+        <ul>
+        <li><a href="{% url 'home'%}"> Home</a></li>
+        <li><a href="{% url 'cars' %}"> Supercars </a></li>
+        <li><a href="{% url 'sales' %}"> Sale </a></li>
+        <li><a href="{% url 'location' %}"> Contact </a></li>
+        {% if user.is_authenticated %}
+                <li style="margin-left:1000px; color:black;">Hello, {{ user.first_name }}</li>
+                <li><a href="{% url 'logout' %}">Log-Out</a></li>
+            {% else %}
+                <li style="margin-left:1000px;"><a href="{% url 'login' %}">Log-in</a></li>
+                <li><a href="{% url 'signup' %}">Sign-up</a></li>
+            {% endif %}
+    </ul>
+    </nav>
+</body>
+
+<!DOCTYPE html>
+<div style="margin-left:30%;margin-top : 60px">
+<html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+<body>
+
+<canvas id="myChart" style="width:100%;max-width:600px"></canvas>
+
+<script>
+const xValues = ["Italy", "France", "Spain", "USA", "Argentina"];
+const yValues = [55, 49, 44, 24, 15];
+const barColors = ["red", "green","blue","orange","brown"];
+
+new Chart("myChart", {
+  type: "bar",
+  data: {
+    labels: xValues,
+    datasets: [{
+      backgroundColor: barColors,
+      data: yValues
+    }]
+  },
+  options: {
+    legend: {display: false},
+    title: {
+      display: true,
+      text: "2024 Car Sales Report"
+    }
+  }
+});
+</script>
+</body>
+</html>
+</div>
+
+<footer style="text-align:center">
+  <h4>CHENNAI</h4>
+  <P>Sales</P>
+  <p>No-70,Souther Avenue, Ambattur,Chennai, Tamil Nadu, India - 600058</p>
+  <p>Phone: 769-569-4685</p>
+  <p>Email: goldenrose@gmail.com</p>
+
+</footer>

@@ -1,0 +1,112 @@
+{% load static %}
+{% static "image" as baseUrl %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AUTOMOBILE SHOWROOM</title>
+    <style>
+        header {
+            display: flex; align-items: center; justify-content: space-between; background-color: GREY;
+        }
+        header img {
+            margin-right: 100px;
+        }
+        .search-bar {
+            display: flex; align-items: center;
+        }
+        .search-bar input[type="text"] {
+            margin-right: 10px;
+        }
+        nav {
+            background-color: GOLD; padding: 10px;
+        }
+        nav ul {
+            display: flex; list-style: none; padding: 0;
+        }
+        nav li {
+            margin-right: 10px;
+        }
+        footer {
+            background-color: PINK; padding: 0;
+        }
+        .car-card {
+            display: flex; padding: 20px; border-bottom: 1px solid #ccc;
+        }
+        .car-card img {
+            height: 562.5px; width: 750px;
+        }
+        .car-details {
+            padding-left: 20px;
+        }
+        .car-title {
+            background-color: black; color: white; height: 40px; text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img src="{% static 'image/logo.png' %}" height="100" width="100">
+        <h1>GOLDEN ROSE AUTOMOBILES</h1>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search by car name...">
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'cars' %}">Supercars</a></li>
+            <li><a href="{% url 'sales' %}">Sale</a></li>
+            <li><a href="{% url 'location' %}">Contact</a></li>
+            {% if user.is_authenticated %}
+                <li style="margin-left:1000px; color:black;">Hello, {{ user.first_name }}</li>
+                <li><a href="{% url 'logout' %}">Log-Out</a></li>
+            {% else %}
+                <li style="margin-left:1000px;"><a href="{% url 'login' %}">Log-in</a></li>
+                <li><a href="{% url 'signup' %}">Sign-up</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div id="car-container">
+
+        {% for car in cars %}
+<div class="car-card">
+    <img src="{{ car.img.url }}" alt="{{ car.name }}">
+    <div class="car-details">
+        <div class="car-title"><h1>{{ car.name }}</h1></div>
+        <p>Company Produced: {{ car.companyProduced }}</p>
+        <p>Estimated Cost: ${{ car.estimatedCost }}</p>
+        <p>Battery Architecture: {{ car.batteryArchitecture }}</p>
+        <p>Charging Speed: {{ car.chargingSpeed }}</p>
+        <p>Range: {{ car.range }}</p>
+    </div>
+</div>
+{% endfor %}
+
+
+    <footer style="text-align:center">
+        <h4>CHENNAI</h4>
+        <p>Sales</p>
+        <p>No-70, Southern Avenue, Ambattur, Chennai, Tamil Nadu, India - 600058</p>
+        <p>Phone: 769-569-4685</p>
+        <p>Email: goldenrose@gmail.com</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.getElementById("searchInput");
+            const carCards = document.querySelectorAll(".car-card");
+
+            searchInput.addEventListener("keyup", function (event) {
+                const filter = event.target.value.toUpperCase();
+                carCards.forEach(function (card) {
+                    const title = card.querySelector("h1").textContent.toUpperCase();
+                    card.style.display = title.includes(filter) ? "flex" : "none";
+                });
+            });
+        });
+    </script>
+</body>
+</html>
